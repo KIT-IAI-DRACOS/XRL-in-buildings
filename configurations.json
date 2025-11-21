@@ -1,0 +1,105 @@
+{
+  "DATA_FILE": "PV Power2.csv",
+  "MODEL_FEATURES": {
+    "publicgrid15m": 5,
+    "pv15m": 2,
+    "time": 1,
+    "home": 3,
+    "battery": 4,
+    "kitchen15m": 5,
+    "wallbox15m": 6,
+    "pricekWh": 23,
+    "temperature": 20,
+    "datetime": 9,
+    "day": 12,
+    "month": 13,
+    "hour": 14,
+    "isholiday": 15,
+    "humidity15m": 16,
+    "pressure15m": 17,
+    "rainfall15m": 18,
+    "windspeed15m": 19,
+    "pvwh15m": 2,
+    "appliancesdemand15m": 19,
+    "priceMWh": 24,
+    "demandforecast": 29,
+    "priceforecast": 28,
+    "demandforecastvalue": 27,
+    "priceforecastvalue": 26
+  },
+  "gym_environments": {
+    "A2C": "custom_environments:customhouse-v0",
+    "DQN": "custom_environments:customhouse-v0",
+    "PPO": "custom_environments:customhouse-v0",
+    "SAC": "custom_environments:customhouseboxaction-v0",
+    "TD3": "custom_environments:customhouseboxaction-v0",
+    "DDPG": "custom_environments:customhouseboxaction-v0",
+    "forecast": "custom_environments:customhouseforecast-v0"
+  },
+  "rl_algorithm": "A2C",
+  "saved_model_name": "a2c_same_multiplier_fl_new_wout_humidity",
+  "saved_file_name": "a2c_same_multiplier_fl_new_wout_humidity.csv",
+  "box_action_rl": [
+    "DDPG",
+    "SAC",
+    "TD3"
+  ],
+  "params": {
+    "DQN": {
+      "seed": 2,
+      "gamma": 0.99,
+      "learning_rate": 0.0012957021109301441,
+      "train_freq": 5,
+      "batch_size": 64
+    },
+    "PPO": {
+    "gae_lambda":0.95,
+    "clip_range":0.2,
+    "ent_coef":0.01,
+    "vf_coef":0.5,
+    "max_grad_norm":0.5,
+      "seed": 2,
+      "gamma": 0.99,
+      "learning_rate": 3e-4,
+      "n_epochs": 10,
+      "n_steps": 2048,
+      "batch_size":64
+    },
+    "A2C": {
+      "seed":3,
+      "gamma": 0.99,
+      "learning_rate": 1e-4,
+      "n_steps": 20,
+      "gae_lambda":0.95,
+      "tensorboard_log": "/tmp/sb3_log/A2C",
+      "use_rms_prop": "True"
+    },
+    "SAC": {
+      "seed": 9,
+      "batch_size": 256,
+      "gamma": 0.99,
+      "learning_rate": 0.00001
+    },
+    "TD3": {
+      "seed": 6,
+      "batch_size": 64,
+      "gamma": 0.99,
+      "learning_rate": 0.001
+    },
+    "DDPG": {
+      "seed": 6,
+      "batch_size": 64,
+      "gamma": 0.99,
+      "learning_rate": 0.001}
+  },
+  "policy": {
+    "single": "MlpPolicy",
+    "multiple": "MultiInputPolicy"
+  },
+  "battery": {
+    "capacity": 10,
+    "voltage": 50
+  }
+
+}
+
